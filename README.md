@@ -4,7 +4,7 @@ Demonstração de um botão acessível que comunica o ciclo completo de uma aç�
 
 ## URL pública
 
-A URL do Netlify será adicionada após a publicação e a validação em produção.
+Demonstração pública: [Abrir Botão com um Cérebro](https://fe-aa1-smart-button.netlify.app)
 
 ## Objetivo
 
@@ -276,4 +276,6 @@ FEAA1_04_Forced_Error_OK.png
 FEAA1_05_Disabled_State_OK.png
 FEAA1_06_Mobile_375px_Console_OK.png
 FEAA1_07_Reduced_Motion_OK.png
+FEAA1_08_Public_Deploy_OK.png
+FEAA1_09_Security_Headers_OK.png
 ```
