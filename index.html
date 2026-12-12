@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <meta
+      name="description"
+      content="Demonstração acessível de um botão Enviar mensagem com estados, movimento intencional e proteção contra interações repetidas."
+    />
+
+    <meta
+      name="referrer"
+      content="strict-origin-when-cross-origin"
+    />
+
+    <title>
+      Botão com um Cérebro | FE-AA1
+    </title>
+
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#conteudo-principal">
+      Ir para a demonstração
+    </a>
+
+    <header class="site-header">
+      <div class="container header-content">
+        <p class="brand">
+          FE-AA1
+        </p>
+
+        <p class="header-label">
+          Movimento e estado
+        </p>
+      </div>
+    </header>
+
+    <main id="conteudo-principal">
+      <section
+        class="hero-section"
+        aria-labelledby="page-title"
+      >
+        <div class="container hero-content">
+          <p class="eyebrow">
+            Botões com um Cérebro
+          </p>
+
+          <h1 id="page-title">
+            Um botão que comunica todo o ciclo da ação.
+          </h1>
+
+          <p class="hero-description">
+            A demonstração abaixo transforma uma ação
+            assíncrona simulada em estados compreensíveis:
+            inativo, foco ou hover, carregando, sucesso,
+            erro e desativado.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="demo-section"
+        aria-labelledby="demo-title"
+      >
+        <div class="container demo-layout">
+          <div class="demo-copy">
+            <p class="section-label">
+              Demonstração interativa
+            </p>
+
+            <h2 id="demo-title">
+              Enviar mensagem
+            </h2>
+
+            <p>
+              Use os controles para provocar sucesso e erro
+              sob demanda. Durante o carregamento, novos
+              cliques são ignorados para impedir operações
+              concorrentes.
+            </p>
+
+            <ul class="state-key" aria-label="Estados demonstrados">
+              <li>
+                <span class="state-dot state-dot-idle"></span>
+                Inativo
+              </li>
+
+              <li>
+                <span class="state-dot state-dot-loading"></span>
+                Carregando
+              </li>
+
+              <li>
+                <span class="state-dot state-dot-success"></span>
+                Sucesso
+              </li>
+
+              <li>
+                <span class="state-dot state-dot-error"></span>
+                Erro
+              </li>
+
+              <li>
+                <span class="state-dot state-dot-disabled"></span>
+                Desativado
+              </li>
+            </ul>
+          </div>
+
+          <div class="demo-card">
+            <div class="message-preview">
+              <span class="message-avatar" aria-hidden="true">
+                FR
+              </span>
+
+              <div>
+                <p class="message-author">
+                  Mensagem de demonstração
+                </p>
+
+                <p class="message-text">
+                  Gostaria de conversar sobre uma interface
+                  com IA aplicada.
+                </p>
+              </div>
+            </div>
+
+            <div
+  id="button-demo"
+  class="button-demo"
+  data-state="idle"
+>
+  <button
+    id="smart-button"
+    class="smart-button"
+    type="button"
+    aria-describedby="button-help"
+  >
+    <span class="button-content">
+      <span
+        class="button-icon button-icon-send"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 4.5 21 12 3.5 19.5l2.4-6.1L14 12 5.9 10.6 3.5 4.5Z"
+            fill="currentColor"
+          />
+        </svg>
+      </span>
+
+      <span
+        class="button-icon button-icon-spinner"
+        aria-hidden="true"
+      ></span>
+
+      <span
+        class="button-icon button-icon-success"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path
+            d="m5 12.5 4.2 4.2L19 6.9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+
+      <span
+        class="button-icon button-icon-error"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 7v6m0 4h.01"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+
+          <circle
+            cx="12"
+            cy="12"
+            r="9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+      </span>
+
+      <span
+        id="button-label"
+        class="button-label"
+      >
+        Enviar mensagem
+      </span>
+    </span>
+  </button>
+
+  <p id="button-help" class="button-help">
+    O botão principal simula sucesso. Use os
+    controles abaixo para testar cada resultado.
+  </p>
+
+  <p
+    id="status-message"
+    class="status-message"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  >
+    Pronto para enviar.
+  </p>
+</div>
+
+<div
+  class="test-controls"
+  aria-labelledby="test-controls-title"
+>
+  <h3 id="test-controls-title">
+    Controles de teste
+  </h3>
+
+  <div class="control-group">
+    <button
+      id="force-success"
+      class="control-button control-success"
+      type="button"
+    >
+      Forçar sucesso
+    </button>
+
+    <button
+      id="force-error"
+      class="control-button control-error"
+      type="button"
+    >
+      Forçar erro
+    </button>
+  </div>
+
+  <button
+    id="toggle-disabled"
+    class="control-button control-neutral"
+    type="button"
+    aria-pressed="false"
+  >
+    Desativar demonstração
+  </button>
+</div>

@@ -1,0 +1,31 @@
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Configurações locais do editor
+.vscode/
+.idea/
+
+# Arquivos temporários e logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.swp
+
+# V*riáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Dependências e artefatos de build
+node_modules/
+dist/
+build/
+
+# Relatórios locais
+coverage/
+
+# Metadados do Netlify local
+.netlify/
